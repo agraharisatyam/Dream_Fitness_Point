@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, Trophy, Users, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { client, queries } from '@/lib/sanity/client'
 
 interface Event {
@@ -129,12 +130,13 @@ export default function Chronicle() {
                   </div>
 
                   {/* Image placeholder */}
-                  <div className="flex-1 md:w-1/2 h-64 rounded-2xl bg-gradient-to-br from-gold-600/20 to-gold-800/20 flex items-center justify-center overflow-hidden">
+                  <div className="flex-1 md:w-1/2 h-64 rounded-2xl bg-gradient-to-br from-gold-600/20 to-gold-800/20 flex items-center justify-center overflow-hidden relative">
                     {event.imageUrl ? (
-                      <img
+                      <Image
                         src={event.imageUrl}
                         alt={event.title}
-                        className="w-full h-full object-cover"
+                        fill
+                        className="object-cover"
                       />
                     ) : (
                       <span className="text-gray-warm-200">Image Preview</span>

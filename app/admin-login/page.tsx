@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
               <strong className="text-white">Note:</strong> You need to be signed in with a Sanity account that has access to this project.
             </p>
             <p className="text-xs text-gray-warm-200/80">
-              If you don't have access, contact the project administrator.
+              If you don&apos;t have access, contact the project administrator.
             </p>
           </div>
 
