@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-black-950 text-white;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .haptic-feedback {
+    transition: transform 0.1s ease-out;
+  }
+  
+  .haptic-feedback:active {
+    transform: scale(0.95);
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-lg bg-black-900/70;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+  }
+  
+  .golden-glow {
+    box-shadow: 
+      0 0 15px rgba(255, 170, 0, 0.5),
+      0 0 30px rgba(245, 158, 11, 0.3),
+      0 0 50px rgba(251, 191, 36, 0.2);
+  }
+  
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold-500 via-gold-neon to-gold-400 bg-clip-text text-transparent;
+  }
+  
+  .volumetric-shadow {
+    filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.3));
+  }
+  
+  .morphing-bg {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    animation: morph 8s ease-in-out infinite;
+  }
+}
+
+/* Smooth scrollbar styling */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-gold-neon;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-gold-600/30 text-white;
+}

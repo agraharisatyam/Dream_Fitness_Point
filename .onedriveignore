@@ -1,0 +1,7 @@
+# OneDrive ignore file - prevent syncing build artifacts
+.next/
+node_modules/
+*.log
+.DS_Store
+.env.local
+.env*.local
